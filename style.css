@@ -1,0 +1,346 @@
+/* =========================
+   GLOBAL RESET
+========================= */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #f2f2f2;
+    color: #000;
+    transition: 0.3s;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+.navbar {
+    display: flex;
+    justify-content: space-around;
+    background: #111;
+    padding: 10px;
+}
+
+.navbar button {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 16px;
+}
+
+/* =========================
+   CONTAINER
+========================= */
+.container {
+    max-width: 420px;
+    margin: auto;
+    padding: 15px;
+}
+
+/* =========================
+   SALDO BOX
+========================= */
+.saldo-box {
+    background: #111;
+    color: white;
+    padding: 15px;
+    border-radius: 15px;
+    margin-top: 15px;
+}
+
+/* =========================
+   TAB SYSTEM
+========================= */
+.tab {
+    display: none;
+}
+
+.tab.active {
+    display: block;
+}
+
+/* =========================
+   FORM
+========================= */
+.form {
+    background: #111;
+    padding: 15px;
+    border-radius: 15px;
+    margin-top: 15px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.form input,
+.form select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+}
+
+/* =========================
+   BUTTON
+========================= */
+button {
+    width: 100%;
+    margin-top: 10px;
+    padding: 10px;
+    background: #00c853;
+    border: none;
+    color: white;
+    border-radius: 10px;
+}
+
+/* =========================
+   TOTAL BOX
+========================= */
+.total {
+    margin-top: 15px;
+    background: #111;
+    color: white;
+    padding: 15px;
+    border-radius: 15px;
+}
+
+/* =========================
+   ITEM LIST
+========================= */
+.item {
+    background: #111;
+    color: white;
+    padding: 10px;
+    margin-top: 10px;
+    border-radius: 10px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.item div {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    max-width: 70%;
+}
+
+/* =========================
+   MODAL
+========================= */
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-box {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+}
+
+.modal-btn {
+    display: flex;
+    gap: 10px;
+}
+
+/* =========================
+   LIGHT MODE
+========================= */
+body {
+    background: #f2f2f2;
+    color: #000;
+}
+
+/* =========================
+   DARK MODE (ABU-ABU)
+========================= */
+body.dark {
+    background: #1e1e1e;
+    color: #fff;
+}
+
+body.dark .navbar {
+    background: #2a2a2a;
+}
+
+body.dark .saldo-box,
+body.dark .form,
+body.dark .total,
+body.dark .item {
+    background: #2b2b2b;
+}
+
+body.dark input,
+body.dark select {
+    background: #3a3a3a;
+    color: white;
+}
+
+/* =========================
+   FIX FULL MOBILE (NO UBAH DESIGN)
+========================= */
+
+/* biar gak ada scroll kanan */
+html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+/* container full HP */
+.container {
+    width: 100%;
+    max-width: 100%;
+    padding: 10px;
+}
+
+/* navbar fix di atas biar kayak app */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/* input biar gak zoom di iPhone */
+input, select, button {
+    font-size: 16px;
+}
+
+/* item biar gak kepotong */
+.item div {
+    max-width: 60%;
+}
+
+/* HP kecil banget */
+@media (max-width: 480px) {
+
+    .container {
+        padding: 10px;
+    }
+
+    .saldo-box h1 {
+        font-size: 22px;
+    }
+
+    .item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .item div {
+        max-width: 100%;
+    }
+
+    .modal-box {
+        width: 90%;
+    }
+}
+
+/* =========================
+   MOBILE APP STYLE FIX
+========================= */
+
+/* background full gelap halus */
+body {
+    background: #f2f2f2;
+    color: #000;
+}
+
+/* navbar lebih clean */
+.navbar {
+    background: #2a2a2a;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.navbar button {
+    font-size: 15px;
+    opacity: 0.9;
+}
+
+/* container biar kayak card spacing */
+.container {
+    padding: 15px;
+}
+
+/* semua box jadi rounded modern */
+.saldo-box,
+.form,
+.total,
+.item {
+    background: #2b2b2b;
+    border-radius: 20px;
+}
+
+/* saldo lebih gede & clean */
+.saldo-box {
+    padding: 20px;
+}
+
+.saldo-box h1 {
+    font-size: 32px;
+    margin-top: 10px;
+}
+
+/* form lebih soft */
+.form input,
+.form select {
+    background: #3a3a3a;
+    color: white;
+}
+
+/* tombol hijau full modern */
+button {
+    background: #00c853;
+    border-radius: 30px;
+    font-weight: bold;
+}
+
+/* total box */
+.total {
+    padding: 20px;
+}
+
+/* item list lebih rapi */
+.item {
+    background: #2b2b2b;
+    border-radius: 15px;
+}
+
+/* modal biar modern */
+.modal-box {
+    width: 90%;
+    border-radius: 20px;
+}
+
+/* ===== HP PERFECT FIT ===== */
+html, body {
+    overflow-x: hidden;
+}
+
+/* biar gak pecah di layar kecil */
+@media (max-width: 480px) {
+
+    .saldo-box h1 {
+        font-size: 26px;
+    }
+
+    .item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+
+    .item div {
+        max-width: 100%;
+    }
+
+}

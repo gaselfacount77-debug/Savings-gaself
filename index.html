@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#111111">
+
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta charset="UTF-8">
+    <title>Finance Tracker</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <button onclick="showTab('home')">💰 Uang</button>
+    <button onclick="showTab('chartTab')">📊 Grafik</button>
+    <button onclick="toggleMode()">⚙️ Setting</button>
+</div>
+
+<div class="container">
+
+    <!-- SALDO -->
+    <div class="saldo-box">
+        <p>Saldo</p>
+        <h1>Rp <span id="saldo">0</span></h1>
+    </div>
+
+    <!-- TAB HOME -->
+    <div id="home" class="tab active">
+
+        <!-- FORM -->
+        <div class="form">
+            <input type="text" id="deskripsi" placeholder="Deskripsi">
+
+            <input type="text" id="jumlah" placeholder="Jumlah" oninput="formatInput(this)">
+
+            <select id="tipe">
+                <option value="pemasukan">Pemasukan</option>
+                <option value="pengeluaran">Pengeluaran</option>
+            </select>
+
+            <button onclick="tambahData()">Tambah</button>
+        </div>
+
+        <!-- TOTAL -->
+        <div class="total">
+            <p>Pemasukan: Rp <span id="totalPemasukan">0</span></p>
+            <p>Pengeluaran: Rp <span id="totalPengeluaran">0</span></p>
+        </div>
+
+        <!-- LIST -->
+        <div id="listTransaksi"></div>
+    </div>
+
+    <!-- TAB CHART -->
+    <div id="chartTab" class="tab">
+        <canvas id="chart"></canvas>
+    </div>
+
+</div>
+
+<!-- MODAL -->
+<div id="modal" class="modal" style="display:none;">
+    <div class="modal-box">
+        <p>Yakin mau hapus data ini?</p>
+        <div class="modal-btn">
+            <button onclick="batalHapus()">Batal</button>
+            <button id="btnHapus">Hapus</button>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
